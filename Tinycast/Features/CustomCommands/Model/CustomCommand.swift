@@ -11,7 +11,7 @@ struct CustomCommandArgument: Codable, Hashable, Sendable {
         self.isOptional = isOptional
     }
 
-    /// Raycast's own cap, and what keeps the inline fields beside the search field on screen.
+    /// What keeps the inline fields beside the search field on screen.
     static let limit = 3
 
     /// The inline field holding `$n`, keyed by position since two arguments may share a name.
@@ -162,12 +162,28 @@ final class CustomCommandStore {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        let data = defaults.data(forKey: Self.defaultsKey)
-        let decoded = data.flatMap { try? JSONDecoder().decode([CustomCommand].self, from: $0) }
-        isAvailable = data == nil || decoded != nil
-        let loaded = decoded ?? []
+        let (loaded, available) = Self.stored(in: defaults)
+        isAvailable = available
         commands = Self.sanitized(loaded)
         if isAvailable, commands != loaded { persist() }
+    }
+
+    /// Adopts what another process stored, without writing it back.
+    func reload() {
+        let (loaded, available) = Self.stored(in: defaults)
+        isAvailable = available
+        guard available else { return }
+        let stored = Self.sanitized(loaded)
+        guard stored != commands else { return }
+        commands = stored
+        onChange?(stored)
+    }
+
+    /// Unavailable when data is saved but won't decode, so nothing writes over it.
+    private static func stored(in defaults: UserDefaults) -> ([CustomCommand], available: Bool) {
+        guard let data = defaults.data(forKey: defaultsKey) else { return ([], true) }
+        guard let decoded = try? JSONDecoder().decode([CustomCommand].self, from: data) else { return ([], false) }
+        return (decoded, true)
     }
 
     func command(id: UUID) -> CustomCommand? {

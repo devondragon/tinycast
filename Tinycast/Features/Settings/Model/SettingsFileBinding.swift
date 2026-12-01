@@ -7,14 +7,18 @@ struct SettingsFileBinding {
     let read: () -> SettingsFileJSON
     /// Returns what it could not use and leaves that part alone, so a typo never costs a setting.
     let write: (SettingsFileJSON) -> [SettingsFileIssue]
+    /// False while the backing store won't decode, so `read` would stand in an empty value for it.
+    let isReadable: () -> Bool
 
     init(
         _ key: SettingsFileKey, read: @escaping () -> SettingsFileJSON,
-        write: @escaping (SettingsFileJSON) -> [SettingsFileIssue]
+        write: @escaping (SettingsFileJSON) -> [SettingsFileIssue],
+        isReadable: @escaping () -> Bool = { true }
     ) {
         self.key = key
         self.read = read
         self.write = write
+        self.isReadable = isReadable
     }
 
     /// `accept` narrows or normalizes a value the type alone allows, returning nil to reject it.

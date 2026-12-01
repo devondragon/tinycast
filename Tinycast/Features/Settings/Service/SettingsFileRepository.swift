@@ -84,9 +84,21 @@ final class SettingsFileRepository {
 
     // MARK: - Writing
 
+    /// An unreadable store keeps the file's own value, which may be the only readable copy left.
     private func render() -> Data {
-        SettingsFileFormat.render(
-            Dictionary(uniqueKeysWithValues: bindings.map { ($0.key, $0.read()) }))
+        var onDisk: [SettingsFileKey: SettingsFileJSON]?
+        var values: [SettingsFileKey: SettingsFileJSON] = [:]
+        for binding in bindings {
+            if binding.isReadable() {
+                values[binding.key] = binding.read()
+                continue
+            }
+            if onDisk == nil {
+                onDisk = (try? Data(contentsOf: fileURL)).flatMap { try? SettingsFileFormat.parse($0).values } ?? [:]
+            }
+            values[binding.key] = onDisk?[binding.key]
+        }
+        return SettingsFileFormat.render(values)
     }
 
     /// Renders with every bound value tracked, so the next change anywhere schedules a save.

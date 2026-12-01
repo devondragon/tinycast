@@ -32,6 +32,7 @@ final class CustomQuickActionStore {
             isAvailable = false
             return
         }
+        isAvailable = true
         actions = Self.sanitized(decoded)
     }
 

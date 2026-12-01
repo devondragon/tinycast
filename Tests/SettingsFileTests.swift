@@ -14,6 +14,7 @@ struct SettingsFileTests {
         try await testRepository()
         try testCommit()
         try testReplace()
+        try testUnreadableStore()
         try testUnreadable()
         try testSymlink()
         try testContentFolders()
@@ -291,6 +292,22 @@ struct SettingsFileTests {
         check(
             "and writes the current settings over it",
             contents(of: url).contains(#""popToRootSeconds": 0"#))
+    }
+
+    private static func testUnreadableStore() throws {
+        let folder = scratchFolder()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "settings.json")
+        try write(#"{"applications": {"searchScopes": ["/Kept"]}}"#, to: url)
+        let fixture = Fixture()
+        fixture.scopes = []
+        let unreadable = SettingsFileBinding(
+            .searchScopes, read: { fixture.scopes.settingsJSON }, write: { _ in [] },
+            isReadable: { false })
+        let others = bindings(fixture).filter { $0.key != .searchScopes }
+        SettingsFileRepository(fileURL: url, bindings: others + [unreadable]).start(importing: false)
+        check("an unreadable store keeps the file's value", contents(of: url).contains("/Kept"))
+        check("while readable keys are still written", contents(of: url).contains(#""popToRootSeconds""#))
     }
 
     private static func testUnreadable() throws {

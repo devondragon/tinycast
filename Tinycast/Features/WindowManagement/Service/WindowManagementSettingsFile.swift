@@ -133,7 +133,8 @@ struct WindowManagementSettingsFile {
                         previous: previous, bound: hotKeys.boundWindowLayoutIDs,
                         label: { String(localized: "layout “\($0)”") },
                         action: HotKeyAction.windowLayout, key: key)
-            })
+            },
+            isReadable: { layouts.isAvailable })
     }
 
     func roomsBinding(for key: SettingsFileKey) -> SettingsFileBinding {

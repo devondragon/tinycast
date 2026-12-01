@@ -31,7 +31,7 @@ seventy-odd PR branches stay out of `git branch -r`; tags still arrive with `--t
 - `Tinycast/Features/Updates/Model/ReleaseFeed.swift`: `repository` points at this fork. The
   in-app updater reads GitHub Releases from that repo, so a fork build never offers an upstream
   release. The fork publishes no releases, so `automaticallyCheckForUpdates` defaults off here
-  (`AppSettings`); Check Now in Settings → General still works and finds nothing.
+  (`AppSettings`); Check Now in Settings → About still works and finds nothing.
 - `Tinycast/Palette/RootPaletteView.swift`: the "releases" link points at this fork.
 - The bundle id stays `com.tinycast.app` (`.dev` for Debug). Upstream moved to
   `com.abueammar.tinycast` on 2026-11-13 (#1910) and has since deleted the migration that carried
@@ -59,7 +59,8 @@ seventy-odd PR branches stay out of `git branch -r`; tags still arrive with `--t
 - Hardening from the 2026-10-04 review, kept on merge: extension and command names are
   grammar-checked before `ExtensionCatalog.install` deletes or writes anything; `CustomCommandStore`,
   `WindowLayoutStore`, `MCPSettingsStore` and `ExtensionStorage` refuse to write over data that will
-  not decode; Open With goes through `DialogController`; Get Info quotes its path with
+  not decode. That holds for `reload()` from the Settings process too, iCloud Sync pauses a source
+  rather than upload an empty stand-in, and settings.json keeps its own value for such a store; Open With goes through `DialogController`; Get Info quotes its path with
   `AppleScriptLiteral`; `ExtensionFetcher` takes `http`, `https` and `data` only; a GitHub install is
   pinned to one commit.
 - `~/Applications` leads `SearchScopes.defaults` and the Search Scopes list in Settings is
@@ -70,6 +71,12 @@ seventy-odd PR branches stay out of `git branch -r`; tags still arrive with `--t
   with animated backdrops. [docs/features/theming.md](docs/features/theming.md) covers it. Fork-only
   strings (the theme picker, the fork footer and the hardening messages) are inserted into upstream's
   `Localizable.xcstrings` on merge; strings for UI the fork removed are deleted from it.
+  Since Settings runs in its own process (upstream #1966), the theme reaches the main app through
+  `AppSettings.adopt` (`.visualTheme`), and iCloud Sync files it under Appearance.
+- iCloud Sync (upstream #1940, #1978) needs a Developer ID provisioning profile, so the fork's
+  self-signed builds keep the plain entitlements and Settings → iCloud Sync says it needs a signed
+  build. `Scripts/verify-signature.sh` skips the iCloud checks when `SELF_SIGNED_IDENTITY` is set.
+  `Config/Profiles/` and `Config/CloudKit/` are upstream's, kept only so merges stay clean.
 - GitHub Actions is turned off for the whole fork (repo setting, not a file change). The remaining
   `release.yml` and `website*.yml` workflows are upstream's release and website deploys, which need
   his signing secrets and hosting; they are kept only so upstream merges stay clean. Rework or delete
