@@ -206,6 +206,11 @@ final class ExtensionStorage {
         }
     }
 
+    func isUnreadable(extension name: String) -> Bool {
+        _ = store(for: name)
+        return unreadable.contains(name)
+    }
+
     func removeAll(extension name: String) {
         stores.removeValue(forKey: name)
         unreadable.remove(name)

@@ -498,16 +498,28 @@ enum Theme {
         static let pageMotion = Animation.smooth(duration: 0.28, extraBounce: 0)
 
         static let night = Color(red: 0.038, green: 0.025, blue: 0.072)
-        static let importItemSelectedFill = Colors.brand.opacity(0.28)
-        static let featureIconFill = Colors.brand.opacity(0.14)
-        static let emblemInk = Colors.brand.mix(with: .primary, by: 0.40)
-        static let featureIconTopEdge = RadialGradient(
-            colors: [emblemInk.opacity(0.34), .clear],
-            center: .top, startRadius: 0, endRadius: featureIconEdgeRadius)
-        static let featureIconBottomEdge = RadialGradient(
-            colors: [emblemInk.opacity(0.20), .clear],
-            center: .bottom, startRadius: 0, endRadius: featureIconEdgeRadius)
-        static let fileCardFill = Colors.cardFill.opacity(0.74)
+        static var importItemSelectedFill: Color {
+            Colors.brand.opacity(0.28)
+        }
+        static var featureIconFill: Color {
+            Colors.brand.opacity(0.14)
+        }
+        static var emblemInk: Color {
+            Colors.brand.mix(with: .primary, by: 0.40)
+        }
+        static var featureIconTopEdge: RadialGradient {
+            RadialGradient(
+                colors: [emblemInk.opacity(0.34), .clear],
+                center: .top, startRadius: 0, endRadius: featureIconEdgeRadius)
+        }
+        static var featureIconBottomEdge: RadialGradient {
+            RadialGradient(
+                colors: [emblemInk.opacity(0.20), .clear],
+                center: .bottom, startRadius: 0, endRadius: featureIconEdgeRadius)
+        }
+        static var fileCardFill: Color {
+            Colors.cardFill.opacity(0.74)
+        }
         static let returnKeyBorder = Color.white.opacity(0.45)
         /// "↵" falls back to a face that seats high, so it drops as it does in `KeyCapChip`.
         static let returnGlyphDrop: CGFloat = 1.1
@@ -551,9 +563,11 @@ enum Theme {
                 dark: .srgbInk(0.125, alpha: 0.78), light: .srgbInk(1, alpha: 1))
             static let pressedFace = Colors.adaptive(
                 dark: .srgbInk(0.09, alpha: 0.78), light: .srgbInk(0.955, alpha: 1))
-            static let pressedTint = Colors.adaptive(
-                dark: NSColor(Colors.brand).withAlphaComponent(0.16),
-                light: NSColor(Colors.brand).withAlphaComponent(0.07))
+            static var pressedTint: Color {
+                Colors.adaptive(
+                    dark: NSColor(Colors.brand).withAlphaComponent(0.16),
+                    light: NSColor(Colors.brand).withAlphaComponent(0.07))
+            }
             static let sheen = LinearGradient(
                 colors: [
                     Colors.adaptive(dark: .srgbInk(1, alpha: 0.045), light: .srgbInk(1, alpha: 0)),

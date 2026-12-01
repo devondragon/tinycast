@@ -351,7 +351,7 @@ final class CloudSyncCoordinator {
             RecordSyncSource.chatPresets(core.chatPresets, isActive: aiIsOn),
             RecordSyncSource.customQuickActions(core.customQuickActions),
             RecordSyncSource.mcpServers(
-                { core.mcpSettings.servers }, apply: { core.mcpCoordinator.applySynced($0) },
+                { core.mcpSettings.isAvailable ? core.mcpSettings.servers : nil }, apply: { core.mcpCoordinator.applySynced($0) },
                 remove: { id in (try? core.mcpCoordinator.remove(id)) != nil }),
             ExtensionSyncSource(manager: core.extensions),
             ClipboardSyncSource(.text, store: core.clipboardStore) { [unowned self] in

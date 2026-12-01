@@ -15,7 +15,7 @@ struct MCPTests {
         }
     }
 
-    static func main() {
+    static func main() async {
         framingCarriesTheProtocolVersion()
         parsingTellsRepliesFromNotifications()
         slugsAreDerivedAndUnique()
@@ -26,6 +26,8 @@ struct MCPTests {
         addressingTakesOnlyAKnownHandle()
         settingsPersistAndKeepHandlesApart()
         settingsNeverWriteOverWhatTheyCouldNotRead()
+        reloadKeepsWhatItCouldNotRead()
+        await syncPausesWhileServersCannotBeRead()
         serversBecomeWhatACLICanRunItself()
         onlyOneCopyOfALocalServerRuns()
 
@@ -261,6 +263,31 @@ struct MCPTests {
         }
         expect(refused, "a save is refused rather than written over the data")
         expect(defaults.data(forKey: "mcpServers") == corrupt, "and the stored data is untouched")
+    }
+
+    static func reloadKeepsWhatItCouldNotRead() {
+        let suite = "mcp-test-reload-\(UUID().uuidString)"
+        guard let defaults = UserDefaults(suiteName: suite) else {
+            expect(false, "the harness can open its own defaults")
+            return
+        }
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = MCPSettingsStore(defaults: defaults)
+        try? store.save(MCPServer(name: "GitHub"))
+        defaults.set(Data("not the json we wrote".utf8), forKey: "mcpServers")
+        store.reload()
+        expect(!store.isAvailable, "a reload that can't decode leaves the store unavailable")
+        expect(store.servers.map(\.name) == ["GitHub"], "and keeps the servers it already had")
+    }
+
+    static func syncPausesWhileServersCannotBeRead() async {
+        let unreadable = RecordSyncSource.mcpServers({ nil }, apply: { _ in true }, remove: { _ in true })
+        let paused = await unreadable.snapshot()
+        expect(paused == nil, "unreadable servers sync nothing, not an empty list")
+        let readable = RecordSyncSource.mcpServers(
+            { [MCPServer(name: "GitHub")] }, apply: { _ in true }, remove: { _ in true })
+        let synced = await readable.snapshot()
+        expect(synced?.count == 1, "readable servers still sync")
     }
 
     static func serversBecomeWhatACLICanRunItself() {

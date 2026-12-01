@@ -161,8 +161,8 @@ final class MCPCoordinator {
     }
 
     /// A synced server brings no credentials or trust: it keeps this Mac's, a twin's, or asks.
-    func applySynced(_ synced: MCPServer) {
-        guard store.isAvailable else { return }
+    func applySynced(_ synced: MCPServer) -> Bool {
+        guard store.isAvailable else { return false }
         var server = synced
         if let local = store.server(id: server.id) {
             server.trust = local.trust
@@ -174,8 +174,9 @@ final class MCPCoordinator {
             server.trust = .ask
         }
         manager.disconnect(server.id)
-        try? store.save(server)
+        guard (try? store.save(server)) != nil else { return false }
         applyEnabled()
+        return true
     }
 
     func remove(_ id: UUID) throws {

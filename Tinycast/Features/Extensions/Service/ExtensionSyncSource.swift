@@ -32,15 +32,21 @@ final class ExtensionSyncSource: SyncSource {
         _ = manager.installed
     }
 
+    /// Nil while a settings file won't decode: its empty stand-in would clear other Macs' values.
     func snapshot() async -> [String: String]? {
         guard manager.isEnabled else { return nil }
+        let installed = manager.storeInstalled
+        guard !installed.contains(where: { manager.storage.isUnreadable(extension: $0.manifest.name) }) else {
+            return nil
+        }
         return SyncPayload.snapshot(
             Dictionary(
-                uniqueKeysWithValues: manager.storeInstalled.map { ($0.manifest.name, payload(of: $0)) }))
+                uniqueKeysWithValues: installed.map { ($0.manifest.name, payload(of: $0)) }))
     }
 
     func payload(for key: String) async -> Data? {
-        manager.storeInstalled.first { $0.manifest.name == key }.flatMap {
+        guard !manager.storage.isUnreadable(extension: key) else { return nil }
+        return manager.storeInstalled.first { $0.manifest.name == key }.flatMap {
             SyncPayload.encode(payload(of: $0))
         }
     }

@@ -988,7 +988,8 @@ run MCPTests               Tinycast/Features/Settings/AppSettingsKey.swift \
                            Tinycast/Features/AI/Model/AIToolServer.swift \
                            Tinycast/Features/AI/Model/JSONValue.swift \
                            Tinycast/Features/MCP/Model/*.swift \
-                           Tinycast/Features/MCP/Settings/MCPSettingsStore.swift
+                           Tinycast/Features/MCP/Settings/MCPSettingsStore.swift \
+                           Tinycast/Features/MCP/Service/MCPServerSyncSource.swift $SYNC
 run -O TextDiffTests       Tinycast/Features/QuickActions/Model/TextDiffEngine.swift
 run index TextDiffPerformanceTests Tinycast/Features/QuickActions/Model/TextDiffEngine.swift
 run QuickActionTests       Tinycast/Features/Settings/AppSettingsKey.swift \

@@ -21,10 +21,15 @@ final class SettingsSyncSource: SyncSource {
 
     func observe() {
         _ = settings.launchAtLogin
-        for binding in bindings.values { _ = binding.read() }
+        for binding in bindings.values {
+            _ = binding.isReadable()
+            _ = binding.read()
+        }
     }
 
+    /// Nil while a store won't decode: its empty stand-in would read as deletions to other Macs.
     func snapshot() async -> [String: String]? {
+        guard bindings.values.allSatisfy({ $0.isReadable() }) else { return nil }
         var versions: [String: String] = [:]
         for key in bindings.keys + [SyncSettingScope.launchAtLoginKey] {
             versions[key] = payload(key).map(SyncVersion.of)
