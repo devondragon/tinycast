@@ -22,6 +22,16 @@ final class MCPSettingsStore {
         servers = decoded ?? []
     }
 
+    /// Adopts what another process stored.
+    func reload() {
+        let data = defaults.data(forKey: AppSettingsKey.mcpServers.rawValue)
+        let decoded = data.flatMap { try? JSONDecoder().decode([MCPServer].self, from: $0) }
+        isAvailable = data == nil || decoded != nil
+        guard isAvailable else { return }
+        let stored = decoded ?? []
+        if stored != servers { servers = stored }
+    }
+
     func server(id: UUID) -> MCPServer? {
         servers.first { $0.id == id }
     }

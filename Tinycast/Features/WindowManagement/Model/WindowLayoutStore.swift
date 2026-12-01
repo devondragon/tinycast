@@ -14,12 +14,28 @@ final class WindowLayoutStore {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        let data = defaults.data(forKey: Self.defaultsKey)
-        let decoded = data.flatMap { try? JSONDecoder().decode([WindowLayout].self, from: $0) }
-        isAvailable = data == nil || decoded != nil
-        let loaded = decoded ?? []
+        let (loaded, available) = Self.stored(in: defaults)
+        isAvailable = available
         layouts = Self.sanitized(loaded)
         if isAvailable, layouts != loaded { persist() }
+    }
+
+    /// Adopts what another process stored, without writing it back.
+    func reload() {
+        let (loaded, available) = Self.stored(in: defaults)
+        isAvailable = available
+        guard available else { return }
+        let stored = Self.sanitized(loaded)
+        guard stored != layouts else { return }
+        layouts = stored
+        onChange?(stored)
+    }
+
+    /// Unavailable when data is saved but won't decode, so nothing writes over it.
+    private static func stored(in defaults: UserDefaults) -> ([WindowLayout], available: Bool) {
+        guard let data = defaults.data(forKey: defaultsKey) else { return ([], true) }
+        guard let decoded = try? JSONDecoder().decode([WindowLayout].self, from: data) else { return ([], false) }
+        return (decoded, true)
     }
 
     func layout(id: UUID) -> WindowLayout? {
