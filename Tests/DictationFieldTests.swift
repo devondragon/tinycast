@@ -7,6 +7,7 @@ struct DictationFieldTests {
     static func main() async throws {
         NSApplication.shared.setActivationPolicy(.prohibited)
         try await testDelivery()
+        try await testCleanup()
         try await testScopedCancellation()
         try await testChatSwitch()
         try await testWindowClose()
@@ -36,6 +37,19 @@ struct DictationFieldTests {
             expect(editor.string == "Spoken words", "Both shortcut modes insert the field's transcript")
             expect(Paster.copies.isEmpty, "A field mic ignores the copy-only destination setting")
         }
+    }
+
+    private static func testCleanup() async throws {
+        let fixture = Fixture()
+        fixture.settings.dictationVocabulary = "Tinycast\nWispr Flow = whisper flow"
+        let editor = ComposerTextView()
+        try await fixture.start(into: editor)
+        fixture.coordinator.toggle(into: editor)
+        try await wait { fixture.models.pending != nil }
+        expect(fixture.models.vocabulary == "Tinycast, Wispr Flow", "The vocabulary reaches the model")
+        fixture.models.finish("Um, so tiny cast, uh, ships with whisper flow.")
+        try await wait { fixture.coordinator.field == nil }
+        expect(editor.string == "So Tinycast ships with Wispr Flow.", "Fillers go and vocabulary applies")
     }
 
     private static func testScopedCancellation() async throws {
@@ -403,6 +417,16 @@ final class AppSettings {
     var dictationAdaptsCapitalization = true
     var dictationLiveInsertion = false
     var dictationPlaysSounds = true
+    var dictationRemovesFillers = true
+    var dictationVocabulary = ""
+    var dictationPolishes = false
+}
+
+@MainActor
+final class DictationPolisher {
+    func prepare(terms: [String]) {}
+    func discard() {}
+    func polish(_ text: String) async -> String { text }
 }
 
 enum HotKeyAction { case dictation }
@@ -440,6 +464,7 @@ final class DictationCapture {
 @MainActor
 final class DictationModelStore {
     var pending: CheckedContinuation<String, any Error>?
+    var vocabulary: String?
     var finished = false
 
     func isInstalled(_ model: DictationModel) -> Bool { true }
@@ -448,7 +473,10 @@ final class DictationModelStore {
     func stop() async {}
     func prepareForTermination() {}
 
-    func transcribe(_ samples: [Float], model: DictationModel, language: String?) async throws -> String {
+    func transcribe(
+        _ samples: [Float], model: DictationModel, language: String?, vocabulary: String?
+    ) async throws -> String {
+        self.vocabulary = vocabulary
         defer { finished = true }
         return try await withCheckedThrowingContinuation { pending = $0 }
     }

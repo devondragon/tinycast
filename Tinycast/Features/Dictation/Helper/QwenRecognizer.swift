@@ -16,8 +16,11 @@ final class QwenRecognizer {
     private let width: Int
     private let capacity: Int
     private let vocabularySize: Int
+    private let directory: URL
+    private var context: (text: String, tokens: [Int]) = ("", [])
 
     init(directory: URL) throws {
+        self.directory = directory
         let json = JSONDecoder()
         json.keyDecodingStrategy = .convertFromSnakeCase
         let configuration = try json.decode(
@@ -40,9 +43,21 @@ final class QwenRecognizer {
         decoder = try DictationTensor.load("decoder", at: directory, units: .cpuAndGPU)
     }
 
-    func transcribe(_ samples: [Float], language: String?) throws -> String {
+    func transcribe(_ samples: [Float], language: String?, context text: String?) throws -> String {
         guard !samples.isEmpty, samples.count <= DictationWire.maximumSamples else {
             throw DictationInferenceError.invalidAudio
+        }
+        let text = text ?? ""
+        if text != context.text {
+            // Rebuilt from disk on change, so the BPE rules are never held between requests.
+            let tokens = try autoreleasepool {
+                try DictationTokenizer.Encoder(
+                    vocabulary: Data(contentsOf: directory.appendingPathComponent("vocab.json")),
+                    merges: String(
+                        contentsOf: directory.appendingPathComponent("merges.txt"), encoding: .utf8)
+                ).encode(text)
+            }
+            context = (text, tokens)
         }
         return try DictationAudioChunks.ranges(in: samples, maximum: 480_000).map { range in
             try autoreleasepool {
@@ -90,11 +105,18 @@ final class QwenRecognizer {
             }
             return try step(vector)
         }
-        let prefix =
-            [151644] + (try tokenizer.tokens(for: "system\n"))
-            + [151645, 198, 151644] + (try tokenizer.tokens(for: "user\n")) + [151669]
         var suffix = [151670, 151645, 198, 151644] + (try tokenizer.tokens(for: "assistant\n"))
         if let language { suffix += try tokenizer.tokens(for: "language " + language) + [151704] }
+        let user = [151645, 198, 151644] + (try tokenizer.tokens(for: "user\n")) + [151669]
+        var prefix = [151644] + (try tokenizer.tokens(for: "system\n"))
+        // Vocabulary yields to the transcript's own room, cut after a whole term (token 11 is ",").
+        let room = capacity - 256 - (prefix.count + user.count + count + suffix.count)
+        if context.tokens.count <= room {
+            prefix += context.tokens
+        } else if room > 0, let cut = context.tokens[..<room].lastIndex(of: 11) {
+            prefix += context.tokens[..<cut]
+        }
+        prefix += user
         guard prefix.count + count + suffix.count < capacity - 32 else {
             throw DictationInferenceError.outputLimit
         }

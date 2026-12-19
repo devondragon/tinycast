@@ -106,9 +106,22 @@ compilation of its 2-bit weights; Ultra's encoder and both variants' decoder/joi
   A nonblocking file lock covers cleanup through publication, rejecting another download sharing
   the same cache root. Its empty lock file stays in place; macOS releases the lock on process exit.
 - An installed Qwen model exposes a language hint; Auto leaves language detection to the model. Parakeet
-  does not accept a language hint. Neither adapter exposes user vocabulary. Qwen prepares its fixed
-  prompts and supported language hints once, then retains only the tokenizer's decoding tables
-  and prepared tokens, not the BPE encoding rules.
+  does not accept a language hint. Qwen prepares its fixed prompts and supported language hints once,
+  then retains only the tokenizer's decoding tables and prepared tokens, not the BPE encoding rules.
+- The vocabulary's spellings reach Qwen as its system prompt, comma-separated, the way Qwen3-ASR takes
+  context. The helper rebuilds the BPE encoder from disk only when that text changes and keeps just
+  the encoded tokens. Vocabulary yields to the transcript: when a long chunk leaves too little room
+  it is cut after a whole term, never failing the chunk. Parakeet has no prompt, so it takes no hint.
+- Cleanup runs in the main app, on every chunk and the final pass, before formatting: filler removal
+  (on by default), then the vocabulary's replacements. Fillers no language spells as a word go
+  always; "ah", "er" and stutters such as "the the" go only from English dictation, judged by Qwen's
+  language or else the system's. A misheard form after `=` is replaced, and a spelling also matches
+  regardless of case and, for terms of six or more letters, spacing. Capitalization adaptation never
+  lowercases "I", an acronym, CamelCase or a vocabulary term.
+- Polish with Apple Intelligence is off by default and runs only where text lands whole: never with
+  live insertion. The session prewarms as recording starts. Its rewrite replaces the cleaned
+  transcript only if it finishes within two seconds plus 60 ms a word and still reads as an edit
+  (similar length, mostly the speaker's own words); anything else keeps the cleaned transcript.
 - The `Model/` folder imports Foundation only. Context-sensitive spaces and capitalization are a
   pure decision driven by text around the caret. Capitalization adapts by default and can be disabled
   without disabling contextual spaces; if an app does not expose that context through
@@ -120,8 +133,8 @@ compilation of its 2-bit weights; Ultra's encoder and both variants' decoder/joi
 `DictationFieldTests` checks composer switching and teardown, scoped cancellation, delayed insertion and
 the order of sound cues against ducking
 with synthetic capture and real AppKit editors, without recording audio or touching the shared clipboard.
-`DictationTests` checks formatting and model options; `DictationInferenceTests` checks score selection,
-byte BPE, Fourier/mel features, listening bands and audio partitioning without downloading a model. `DictationWorkerTests`
+`DictationTests` checks formatting, filler removal, vocabulary parsing and matching, the polish
+acceptance rule and model options; `DictationInferenceTests` checks score selection, byte BPE, Fourier/mel features, listening bands and audio partitioning without downloading a model. `DictationWorkerTests`
 exercises framed IPC, worker reuse/switching, removal, cancellation and broken pipes with a fixture.
 An in-process URLProtocol fixture checks byte progress before the first file completes, combined
 progress and atomic installation for both families, including cancellation, stale staging cleanup
@@ -151,5 +164,5 @@ cold disk-cache measurement. The 50 ms memory samples are not a guaranteed absol
 Use the same audio, build configuration and otherwise idle machine for comparisons.
 
 Optional arguments select a helper `.app`, model directory and one model's raw identifier instead of
-all four. This tool is outside the deterministic suite and app targets; it neither downloads models
+all four, then a vocabulary, as the comma-separated text Qwen is prompted with. This tool is outside the deterministic suite and app targets; it neither downloads models
 nor adds bundled resources.

@@ -46,6 +46,9 @@ struct DictationInferenceTests {
                 fatalError("Tokenizer round trip failed")
             }
         }
+        let encoder = try DictationTokenizer.Encoder(
+            vocabulary: JSONEncoder().encode(vocabulary), merges: "#version: 0.2\na b\n")
+        guard try encoder.encode("ab, ab") == [256, 44, 32, 256] else { fatalError("Encoder disagreed") }
         do {
             _ = try tokenizer.tokens(for: "not prepared")
             fatalError("Tokenizer accepted an unprepared prompt")

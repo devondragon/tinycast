@@ -12,6 +12,7 @@ final class DictationCoordinator {
     private let capture = DictationCapture()
     private let audioDucker: DictationAudioDucker
     private let cues = DictationCueRunner()
+    private let polisher = DictationPolisher()
     private let panel = DictationPanelController()
     private let injector: TextInjector
     private let showMessage: (String, DialogTone) -> Void
@@ -158,6 +159,7 @@ final class DictationCoordinator {
         self.target = target
         pendingStartCue = settings.dictationPlaysSounds ? current : nil
         if pendingStartCue == nil { audioDucker.begin() }
+        if polishes { polisher.prepare(terms: vocabulary.terms.map(\.spelling)) }
         startTask = Task { [weak self] in
             guard let self else { return }
             do {
@@ -236,15 +238,23 @@ final class DictationCoordinator {
                 return
             }
             do {
+                let vocabulary = vocabulary
                 let transcript = try await models.transcribe(
                     tail, model: model,
-                    language: language)
+                    language: language, vocabulary: vocabulary.context)
                 guard token == current else { return }
+                var cleaned = clean(transcript, vocabulary: vocabulary)
+                // Pasted chunks are never revised, so only a transcript that lands whole is polished.
+                if polishes, liveText.isEmpty {
+                    cleaned = vocabulary.apply(to: await polisher.polish(cleaned))
+                    guard token == current else { return }
+                }
                 // A mic belongs to its field: the text goes in there, never to the clipboard.
                 let context = destination.pastes ? insertionContext() : nil
                 let text = DictationTextFormatter.format(
-                    transcript, context: context,
-                    adaptCapitalization: settings.dictationAdaptsCapitalization)
+                    cleaned, context: context,
+                    adaptCapitalization: settings.dictationAdaptsCapitalization,
+                    properWords: vocabulary.properWords)
                 let target = self.target
                 let assembled = liveText + text
                 guard !text.isEmpty else { finishWithoutRemainder(destination); return }
@@ -298,6 +308,29 @@ final class DictationCoordinator {
         field == nil ? settings.dictationDestination.pastes : true
     }
 
+    private var vocabulary: DictationVocabulary { DictationVocabulary(settings.dictationVocabulary) }
+
+    /// Live chunks paste as they come, so only a session that inserts once is worth polishing.
+    private var polishes: Bool {
+        settings.dictationPolishes && !(insertionPastes && settings.dictationLiveInsertion)
+    }
+
+    /// English-only fillers follow Qwen's chosen language, else the language macOS runs in.
+    private var dictatesEnglish: Bool {
+        if settings.dictationModel.isQwen, let language = settings.dictationLanguage {
+            return language == DictationLanguage.english.rawValue
+        }
+        return Locale.preferredLanguages.first.map { Locale.Language(identifier: $0).languageCode == .english }
+            ?? false
+    }
+
+    private func clean(_ transcript: String, vocabulary: DictationVocabulary) -> String {
+        let text =
+            settings.dictationRemovesFillers
+            ? DictationCleanup.removingFillers(from: transcript, english: dictatesEnglish) : transcript
+        return vocabulary.apply(to: text)
+    }
+
     /// Chunk spacing from the caret, else from pasted text, so chunks never glue without a space.
     private func insertionContext() -> DictationTextFormatter.Context? {
         if let context = DictationInsertionContext.read(in: target) { return context }
@@ -332,15 +365,17 @@ final class DictationCoordinator {
         let overlap = DictationAudioChunks.liveOverlapStart(in: snapshot, before: liveOffset)
         let segment = Array(snapshot[overlap..<end])
         do {
+            let vocabulary = vocabulary
             let transcript = try await models.transcribe(
                 segment, model: settings.dictationModel,
-                language: settings.dictationLanguage)
+                language: settings.dictationLanguage, vocabulary: vocabulary.context)
             guard token == current else { return }
             liveOffset = end
             let context = insertionContext()
             let text = DictationTextFormatter.format(
-                transcript, context: context,
-                adaptCapitalization: settings.dictationAdaptsCapitalization)
+                clean(transcript, vocabulary: vocabulary), context: context,
+                adaptCapitalization: settings.dictationAdaptsCapitalization,
+                properWords: vocabulary.properWords)
             let stripped = DictationTextFormatter.stripEcho(text, after: liveText)
             guard !stripped.isEmpty else { return }
             liveText += stripped
@@ -406,6 +441,7 @@ final class DictationCoordinator {
         field = nil
         panel.close()
         audioDucker.end()
+        polisher.discard()
     }
 }
 

@@ -12,7 +12,7 @@ struct DictationPerformanceTests {
     }
 
     private static func run() async throws {
-        guard CommandLine.arguments.count == 5 else { throw CocoaError(.coderInvalidValue) }
+        guard (5...6).contains(CommandLine.arguments.count) else { throw CocoaError(.coderInvalidValue) }
         let samples = try audio(at: URL(fileURLWithPath: CommandLine.arguments[1]))
         let bundle = URL(fileURLWithPath: CommandLine.arguments[2])
         let info = try PropertyListSerialization.propertyList(
@@ -71,7 +71,8 @@ struct DictationPerformanceTests {
                 let started = ContinuousClock.now
                 let request = DictationWire.Request(
                     id: UUID(), model: model, directory: directory,
-                    sampleCount: samples.count, language: nil)
+                    sampleCount: samples.count, language: nil,
+                    context: CommandLine.arguments.count == 6 ? CommandLine.arguments[5] : nil)
                 try PipeFraming.write(
                     request, to: input.fileHandleForWriting, maximum: DictationWire.maximumMessageBytes)
                 guard

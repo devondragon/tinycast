@@ -22,6 +22,8 @@ nonisolated enum DictationWire {
         let directory: URL
         let sampleCount: Int
         let language: String?
+        /// Terms the model should expect; only Qwen reads it, as its system prompt.
+        var context: String?
     }
 
     struct Response: Codable, Sendable {
