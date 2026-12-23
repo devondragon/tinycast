@@ -58,8 +58,10 @@ enum DictationTextFormatter {
         return rest.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "" : rest
     }
 
-    static func format(_ transcription: String, context: Context?, adaptCapitalization: Bool = true) -> String
-    {
+    static func format(
+        _ transcription: String, context: Context?, adaptCapitalization: Bool = true,
+        properWords: Set<String> = []
+    ) -> String {
         var text = transcription.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, let context else { return text }
         if adaptCapitalization, let first = text.first, first.isLetter {
@@ -68,6 +70,8 @@ enum DictationTextFormatter {
                 || context.lastNonWhitespace.map({ ".!?".contains($0) }) == true
             {
                 replacement = String(first).uppercased()
+            } else if keepsCapital(text, properWords: properWords) {
+                replacement = String(first)
             } else {
                 replacement = String(first).lowercased()
             }
@@ -86,5 +90,12 @@ enum DictationTextFormatter {
             text += " "
         }
         return text
+    }
+
+    /// "I", acronyms, CamelCase and the user's own terms are capitalized wherever they fall.
+    private static func keepsCapital(_ text: String, properWords: Set<String>) -> Bool {
+        let word = text.prefix { $0.isLetter || $0.isNumber || "'’-".contains($0) }
+        return word == "I" || word.hasPrefix("I'") || word.hasPrefix("I’")
+            || word.dropFirst().contains(where: \.isUppercase) || properWords.contains(String(word))
     }
 }

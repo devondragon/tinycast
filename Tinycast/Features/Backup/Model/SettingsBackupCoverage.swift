@@ -101,6 +101,12 @@ enum SettingsBackupCoverage {
             "Dictation preferences stay local until backup supports them.",
         AppSettingsKey.dictationIdleRelease.rawValue:
             "Dictation memory use stays a device-local preference.",
+        AppSettingsKey.dictationRemovesFillers.rawValue:
+            "Dictation preferences stay local until backup supports them.",
+        AppSettingsKey.dictationVocabulary.rawValue:
+            "Dictation preferences stay local until backup supports them.",
+        AppSettingsKey.dictationPolishes.rawValue:
+            "Dictation preferences stay local until backup supports them.",
         AppSettingsKey.clipboardTextSearchEnabled.rawValue:
             "Background OCR is an opt-in processing choice on this Mac; a backup must not enable it.",
         AppSettingsKey.snippetsEnabled.rawValue:

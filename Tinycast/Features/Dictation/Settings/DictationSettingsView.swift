@@ -194,6 +194,34 @@ struct DictationSettingsView: View {
                     )
                 }
 
+                Section {
+                    Toggle(isOn: $settings.dictationRemovesFillers) {
+                        SettingsRowTitle(.dictationCleanup, "Remove filler words")
+                        Text("Drop “um”, “uh” and stutters such as “the the”.")
+                    }
+                    let intelligence = AppleIntelligenceProvider.status()
+                    Toggle(isOn: $settings.dictationPolishes) {
+                        SettingsRowTitle(.dictationCleanup, "Polish with Apple Intelligence")
+                        Text(intelligence.message ?? polishSummary)
+                    }
+                    .disabled(!intelligence.isAvailable && !settings.dictationPolishes)
+                    VStack(alignment: .leading, spacing: Theme.Spacing.sm) {
+                        SettingsRowTitle(.dictationCleanup, "Vocabulary")
+                        TextEditor(text: $settings.dictationVocabulary)
+                            .font(.body)
+                            .settingsEditorTextArea(height: Theme.Size.editorTextHeight)
+                            .accessibilityLabel("Vocabulary")
+                    }
+                } header: {
+                    SettingsSectionHeader(.dictationCleanup)
+                } footer: {
+                    Text(
+                        """
+                        One term per line. Add what it is misheard as after an equals sign, such as \
+                        “Wispr Flow = whisper flow”. Qwen also listens for these terms.
+                        """)
+                }
+
             }
         }
         .formStyle(.grouped)
@@ -222,6 +250,12 @@ struct DictationSettingsView: View {
         .onChange(of: models.installed) {
             Task { await refreshModelSize(settings.dictationModel) }
         }
+    }
+
+    private var polishSummary: String {
+        settings.dictationLiveInsertion
+            ? String(localized: "Applies only when Insert while recording is off.")
+            : String(localized: "Fix punctuation and self-corrections on this Mac. Adds about a second.")
     }
 
     /// Downloads, removals and the helper run in the main app, which reports their state here.

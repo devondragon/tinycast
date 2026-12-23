@@ -115,6 +115,9 @@ enum SettingsFileSchema {
         case .dictationAdaptsCapitalization: return bind(settings, \.dictationAdaptsCapitalization)
         case .dictationLiveInsertion: return bind(settings, \.dictationLiveInsertion)
         case .dictationIdleRelease: return bind(settings, \.dictationIdleRelease)
+        case .dictationRemovesFillers: return bind(settings, \.dictationRemovesFillers)
+        case .dictationVocabulary: return bind(settings, \.dictationVocabulary)
+        case .dictationPolishes: return bind(settings, \.dictationPolishes)
         case .dictationLanguage:
             return bind(settings, \.dictationLanguage) { language in
                 guard let language else { return .some(nil) }

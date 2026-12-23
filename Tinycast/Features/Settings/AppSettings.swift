@@ -408,6 +408,20 @@ final class AppSettings {
         didSet { defaults.set(dictationLanguage, forKey: Key.dictationLanguage.rawValue) }
     }
 
+    var dictationRemovesFillers: Bool {
+        didSet { defaults.set(dictationRemovesFillers, forKey: Key.dictationRemovesFillers.rawValue) }
+    }
+
+    /// One term per line, parsed by `DictationVocabulary`; kept as typed so editing never reflows it.
+    var dictationVocabulary: String {
+        didSet { defaults.set(dictationVocabulary, forKey: Key.dictationVocabulary.rawValue) }
+    }
+
+    /// Off by default: it hands every transcript to Apple Intelligence and adds latency.
+    var dictationPolishes: Bool {
+        didSet { defaults.set(dictationPolishes, forKey: Key.dictationPolishes.rawValue) }
+    }
+
     var notesRendersMarkdown: Bool {
         didSet { defaults.set(notesRendersMarkdown, forKey: Key.notesRendersMarkdown.rawValue) }
     }
@@ -833,6 +847,9 @@ final class AppSettings {
         case .dictationPlaysSounds: adopt(\.dictationPlaysSounds, from: stored)
         case .dictationIdleRelease: adopt(\.dictationIdleRelease, from: stored)
         case .dictationLanguage: adopt(\.dictationLanguage, from: stored)
+        case .dictationRemovesFillers: adopt(\.dictationRemovesFillers, from: stored)
+        case .dictationVocabulary: adopt(\.dictationVocabulary, from: stored)
+        case .dictationPolishes: adopt(\.dictationPolishes, from: stored)
         case .supportReminders: adopt(\.supportRemindersEnabled, from: stored)
         case .settingsFileEnabled: adopt(\.settingsFileEnabled, from: stored)
         case .iCloudSyncEnabled: adopt(\.iCloudSyncEnabled, from: stored)
@@ -994,6 +1011,11 @@ final class AppSettings {
         dictationLanguage =
             defaults.string(forKey: Key.dictationLanguage.rawValue)
             .flatMap(DictationLanguage.init(rawValue:))?.rawValue
+        dictationRemovesFillers =
+            defaults.object(forKey: Key.dictationRemovesFillers.rawValue) == nil
+            || defaults.bool(forKey: Key.dictationRemovesFillers.rawValue)
+        dictationVocabulary = defaults.string(forKey: Key.dictationVocabulary.rawValue) ?? ""
+        dictationPolishes = defaults.bool(forKey: Key.dictationPolishes.rawValue)
         notesRendersMarkdown =
             defaults.object(forKey: Key.notesRendersMarkdown.rawValue) == nil
             || defaults.bool(forKey: Key.notesRendersMarkdown.rawValue)

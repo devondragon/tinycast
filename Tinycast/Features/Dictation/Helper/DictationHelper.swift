@@ -1,12 +1,12 @@
 import Foundation
 
 protocol DictationRecognizer {
-    func transcribe(_ samples: [Float], language: String?) throws -> String
+    func transcribe(_ samples: [Float], language: String?, context: String?) throws -> String
 }
 
 extension QwenRecognizer: DictationRecognizer {}
 extension ParakeetRecognizer: DictationRecognizer {
-    func transcribe(_ samples: [Float], language: String?) throws -> String {
+    func transcribe(_ samples: [Float], language: String?, context: String?) throws -> String {
         try transcribe(samples)
     }
 }
@@ -63,7 +63,8 @@ enum DictationHelper {
                         throw DictationInferenceError.invalidAudio
                     }
                     do {
-                        let text = try recognizer.transcribe(samples, language: request.language)
+                        let text = try recognizer.transcribe(
+                            samples, language: request.language, context: request.context)
                         try PipeFraming.write(
                             DictationWire.Response(id: request.id, status: .result, text: text), to: output,
                             maximum: DictationWire.maximumMessageBytes)

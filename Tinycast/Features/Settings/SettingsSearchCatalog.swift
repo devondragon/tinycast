@@ -373,7 +373,10 @@ enum SettingsSearchCatalog {
         .init(.dictationOutput, "Microphone"),
         .init(.dictationOutput, "When finished"),
         .init(.dictationOutput, "Adapt capitalization", keywords: ["uppercase", "lowercase", "sentence"]),
-        .init(.dictationOutput, "Insert while recording", keywords: ["live", "streaming", "chunk", "pause"])
+        .init(.dictationOutput, "Insert while recording", keywords: ["live", "streaming", "chunk", "pause"]),
+        .init(.dictationCleanup, "Remove filler words", keywords: ["um", "uh", "stutter", "disfluency"]),
+        .init(.dictationCleanup, "Polish with Apple Intelligence", keywords: ["punctuation", "rewrite", "ai"]),
+        .init(.dictationCleanup, "Vocabulary", keywords: ["dictionary", "words", "names", "spelling", "terms"])
     ]
 
     private static let fileSearch: [SettingsSearchEntry] = [
