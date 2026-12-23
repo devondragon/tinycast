@@ -11,8 +11,11 @@ The same audio-to-text channel feeds the coordinator regardless of which model i
 Parakeet variants declare their joint model, blank token and encoder placement in `DictationModel`, alongside the pinned
 download metadata. A new variant must match the adapter's tensor shapes and TDT decoding contract;
 sharing a model-family name alone does not establish compatibility.
-Redux is the default. Redux's encoder uses CPU/GPU to avoid the several-minute initial Neural Engine
-compilation of its 2-bit weights; Ultra's encoder and both variants' decoder/joint use CPU/Neural Engine.
+Ultra is the default (`DictationModel.recommended`). On 120 LibriSpeech test-clean clips (December 2026)
+Ultra and Qwen 1.7B had the lowest word error rates (1.45% and 1.52%; Redux 2.10%, Qwen 0.6B 2.27%), and
+Ultra transcribed fastest. The model pickers' tooltip lists each model's tradeoffs. Redux's encoder uses
+CPU/GPU to avoid the several-minute initial Neural Engine compilation of its 2-bit weights; Ultra's
+encoder and both variants' decoder/joint use CPU/Neural Engine.
 
 ## Invariants
 

@@ -354,6 +354,58 @@
         }
       }
     },
+    "%@ (Recommended)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (empfohlen)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (recomendado)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (recommandé)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@（推奨）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (권장)"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (recomendado)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (рекомендуется)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@（推荐）"
+          }
+        }
+      }
+    },
     "%@ (Settings)" : {
       "localizations" : {
         "de" : {
@@ -4193,6 +4245,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@，%@布局"
+          }
+        }
+      }
+    },
+    "%@, about %@ on disk." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, etwa %2$@ auf dem Datenträger."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, about %2$@ on disk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, unos %2$@ en disco."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, environ %2$@ sur le disque."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、ディスク上で約%2$@。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, 디스크에서 약 %2$@."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, cerca de %2$@ em disco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, около %2$@ на диске."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，磁盘占用约 %2$@。"
           }
         }
       }
@@ -26952,6 +27062,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按排列"
+          }
+        }
+      }
+    },
+    "As accurate as Ultra and follows your vocabulary list, but much slower and the largest download." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So genau wie Ultra und beachtet Ihr Vokabular, ist aber viel langsamer und der größte Download."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tan preciso como Ultra y sigue tu vocabulario, pero es mucho más lento y la descarga más grande."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aussi précis qu’Ultra et suit votre vocabulaire, mais il est bien plus lent et c’est le téléchargement le plus lourd."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultra と同等の精度で語彙リストにも従いますが、かなり遅く、ダウンロードサイズも最大です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultra만큼 정확하고 어휘 목록도 따르지만, 훨씬 느리고 다운로드 용량이 가장 큽니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tão preciso quanto o Ultra e segue sua lista de vocabulário, mas é muito mais lento e o maior download."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Так же точна, как Ultra, и учитывает ваш словарь, но работает намного медленнее, а загрузка самая большая."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "准确度与 Ultra 相当，并会遵循你的词汇表，但慢得多，下载也最大。"
           }
         }
       }
@@ -61328,6 +61490,58 @@
         }
       }
     },
+    "Follows your vocabulary list and drops most fillers on its own, but much slower than Parakeet and about as accurate as Redux." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beachtet Ihr Vokabular und lässt die meisten Füllwörter selbst weg, ist aber viel langsamer als Parakeet und etwa so genau wie Redux."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue tu vocabulario y omite por sí mismo la mayoría de las muletillas, pero es mucho más lento que Parakeet y tan preciso como Redux."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suit votre vocabulaire et omet de lui-même la plupart des mots de remplissage, mais il est bien plus lent que Parakeet et à peu près aussi précis que Redux."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語彙リストに従い、つなぎ言葉の大半を自動で省きますが、Parakeet よりかなり遅く、精度は Redux と同程度です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어휘 목록을 따르고 군말 대부분을 스스로 빼지만, Parakeet보다 훨씬 느리고 정확도는 Redux와 비슷합니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segue sua lista de vocabulário e omite sozinho a maioria das palavras de preenchimento, mas é muito mais lento que o Parakeet e tem precisão parecida com a do Redux."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Учитывает ваш словарь и сама опускает большинство слов-паразитов, но работает намного медленнее Parakeet, а по точности близка к Redux."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会遵循你的词汇表，并自行省略大部分语气词，但比 Parakeet 慢得多，准确度与 Redux 相当。"
+          }
+        }
+      }
+    },
     "Food & Drink" : {
       "localizations" : {
         "de" : {
@@ -65191,58 +65405,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "高"
-          }
-        }
-      }
-    },
-    "Higher accuracy, larger download." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Höhere Genauigkeit, größerer Download."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mayor precisión, descarga más grande."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plus précis, mais plus volumineux à télécharger."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "精度が高くなりますが、ダウンロードサイズが大きくなります。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "정확도가 더 높고 다운로드 용량이 더 큽니다."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maior precisão, download maior."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выше точность, больше объём загрузки."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "准确度更高，下载更大。"
           }
         }
       }
@@ -128077,6 +128239,110 @@
         }
       }
     },
+    "The most accurate and fastest." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am genauesten und am schnellsten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El más preciso y el más rápido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plus précis et le plus rapide."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最も正確で最も高速です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장 정확하고 가장 빠릅니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O mais preciso e o mais rápido."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самая точная и самая быстрая."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最准确，也最快。"
+          }
+        }
+      }
+    },
+    "The most accurate and fastest. Writes out fillers like “um”, which filler removal deletes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am genauesten und am schnellsten. Schreibt Füllwörter wie „äh“ mit, die das Entfernen von Füllwörtern löscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El más preciso y el más rápido. Transcribe muletillas como «eh», que se eliminan al quitar muletillas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plus précis et le plus rapide. Transcrit les mots de remplissage comme « euh », que leur suppression efface."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最も正確で最も高速です。「えー」などのつなぎ言葉も書き起こしますが、つなぎ言葉の削除で取り除かれます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장 정확하고 가장 빠릅니다. ‘음’ 같은 군말도 받아 적지만 군말 제거가 지웁니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O mais preciso e o mais rápido. Transcreve palavras de preenchimento como “hum”, que a remoção de palavras de preenchimento apaga."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самая точная и самая быстрая. Записывает слова-паразиты вроде «э-э», которые удаляет их фильтр."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最准确，也最快。会转写“嗯”之类的语气词，去除语气词功能会删掉它们。"
+          }
+        }
+      }
+    },
     "The name contains a character Tinycast can't store." : {
       "localizations" : {
         "de" : {
@@ -130465,6 +130731,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法验证登录响应。"
+          }
+        }
+      }
+    },
+    "The smallest download. A little less accurate than Ultra, more so in noisy rooms." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der kleinste Download. Etwas ungenauer als Ultra, in lauter Umgebung deutlicher."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La descarga más pequeña. Algo menos preciso que Ultra, sobre todo en entornos ruidosos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le téléchargement le plus léger. Un peu moins précis qu’Ultra, surtout dans un environnement bruyant."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードサイズが最も小さいモデルです。Ultra よりやや精度が低く、騒がしい場所ではその差が大きくなります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드 용량이 가장 작습니다. Ultra보다 약간 덜 정확하며, 시끄러운 곳에서는 차이가 더 큽니다."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O menor download. Um pouco menos preciso que o Ultra, sobretudo em ambientes ruidosos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самая маленькая загрузка. Немного менее точная, чем Ultra, особенно в шумной обстановке."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载最小。准确度略低于 Ultra，在嘈杂环境中差距更明显。"
           }
         }
       }
