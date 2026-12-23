@@ -15,8 +15,8 @@ enum DictationModel: String, CaseIterable, Identifiable, Codable, Sendable {
                 : String(localized: "More languages, but slower")
         }
     }
-    case redux
     case ultra
+    case redux
     case qwenSmall = "qwen-0.6b"
     case qwenLarge = "qwen-1.7b"
 
@@ -34,10 +34,43 @@ enum DictationModel: String, CaseIterable, Identifiable, Codable, Sendable {
     var summary: String {
         switch self {
         case .redux: String(localized: "Lightweight and efficient.")
-        case .ultra: String(localized: "Higher accuracy, larger download.")
+        case .ultra: String(localized: "The most accurate and fastest.")
         case .qwenSmall: String(localized: "Smaller and faster.")
         case .qwenLarge: String(localized: "Higher accuracy, more memory.")
         }
+    }
+
+    static let recommended = DictationModel.ultra
+
+    var tradeoffs: String {
+        switch self {
+        case .ultra:
+            String(localized: "The most accurate and fastest. Writes out fillers like “um”, which filler removal deletes.")
+        case .redux:
+            String(localized: "The smallest download. A little less accurate than Ultra, more so in noisy rooms.")
+        case .qwenSmall:
+            String(
+                localized: """
+                    Follows your vocabulary list and drops most fillers on its own, but much slower than \
+                    Parakeet and about as accurate as Redux.
+                    """)
+        case .qwenLarge:
+            String(
+                localized: """
+                    As accurate as Ultra and follows your vocabulary list, but much slower and the largest \
+                    download.
+                    """)
+        }
+    }
+
+    static var comparison: String {
+        allCases.map { model in
+            let name = model == recommended ? String(localized: "\(model.title) (Recommended)") : model.title
+            let size = (Int64(model.approximateInstalledMegabytes) * 1_000_000).formatted(.byteCount(style: .file))
+            return name + "\n" + model.tradeoffs + " "
+                + String(localized: "\(model.coverage), about \(size) on disk.")
+        }
+        .joined(separator: "\n\n")
     }
 
     var family: Family {

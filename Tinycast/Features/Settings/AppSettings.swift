@@ -992,7 +992,7 @@ final class AppSettings {
             .flatMap(DictationMode.init) ?? .toggle
         dictationModel =
             defaults.string(forKey: Key.dictationModel.rawValue)
-            .flatMap(DictationModel.init) ?? .redux
+            .flatMap(DictationModel.init) ?? .recommended
         dictationMicrophone = defaults.string(forKey: Key.dictationMicrophone.rawValue)
         dictationDestination =
             defaults.string(forKey: Key.dictationDestination.rawValue)

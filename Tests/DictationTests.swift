@@ -131,6 +131,12 @@ struct DictationTests {
         check(DictationModel.ultra.folderName, "parakeet-ultra")
         check(DictationModel.redux.title, "Parakeet · Redux")
         check(DictationModel.ultra.title, "Parakeet · Ultra")
+        let comparison = DictationModel.comparison.components(separatedBy: "\n\n")
+        guard DictationModel.allCases.first == .recommended, comparison.count == DictationModel.allCases.count,
+            comparison[0].hasPrefix("Parakeet · Ultra (Recommended)\n")
+        else {
+            fatalError("The recommended model should lead the picker and its tooltip")
+        }
         check(DictationIdleRelease.allCases.map(\.rawValue).description, "[0, 1, 2, 5, 10, 15, 20, 30, 60]")
         check(DictationIdleRelease.never.title(locale: locale), "Never")
         check(DictationIdleRelease.oneHour.title(locale: locale), "1 hour")

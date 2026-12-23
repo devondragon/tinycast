@@ -87,23 +87,33 @@ struct DictationSettingsView: View {
                 Section {
                     Picker(selection: familyBinding) {
                         ForEach(DictationModel.Family.allCases) { family in
-                            Text(family.rawValue).tag(family)
+                            if family == DictationModel.recommended.family {
+                                Text("\(family.rawValue) (Recommended)").tag(family)
+                            } else {
+                                Text(family.rawValue).tag(family)
+                            }
                         }
                     } label: {
                         SettingsRowTitle(.dictationModel, "Engine")
                         Text(
                             settings.dictationModel.family.summary + " · " + settings.dictationModel.coverage)
                     }
+                    .help(DictationModel.comparison)
                     Picker(selection: $settings.dictationModel) {
                         ForEach(
                             DictationModel.allCases.filter { $0.family == settings.dictationModel.family }
                         ) { model in
-                            Text(model.variantTitle).tag(model)
+                            if model == .recommended {
+                                Text("\(model.variantTitle) (Recommended)").tag(model)
+                            } else {
+                                Text(model.variantTitle).tag(model)
+                            }
                         }
                     } label: {
                         SettingsRowTitle(.dictationModel, "Model")
                         Text(settings.dictationModel.summary)
                     }
+                    .help(DictationModel.comparison)
 
                     let installed = models.isInstalled(settings.dictationModel)
                     let downloading = models.downloading == settings.dictationModel
@@ -277,7 +287,7 @@ struct DictationSettingsView: View {
         Binding(
             get: { settings.dictationModel.family },
             set: {
-                settings.dictationModel = $0 == .parakeet ? .redux : .qwenSmall
+                settings.dictationModel = $0 == .parakeet ? .recommended : .qwenSmall
             })
     }
 
